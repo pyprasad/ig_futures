@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IG Futures — Portfolio Report 2026-03-21</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+         background: #0d1117; color: #c9d1d9; padding: 20px; }
+  h1   { color: #58a6ff; margin-bottom: 8px; }
+  h2   { color: #79c0ff; margin: 28px 0 12px; border-bottom: 1px solid #30363d;
+          padding-bottom: 8px; }
+  h3   { color: #a5d6ff; margin: 18px 0 10px; }
+  .subtitle { color: #8b949e; margin-bottom: 32px; font-size: 13px; }
+  .section { background: #161b22; border: 1px solid #30363d;
+              border-radius: 8px; padding: 24px; margin-bottom: 28px; }
+  .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 18px; }
+  .kpi { background: #0d1117; border-radius: 6px; padding: 16px; text-align: center;
+          border: 1px solid #21262d; }
+  .kpi-label { font-size: 11px; color: #8b949e; margin-bottom: 6px; text-transform: uppercase;
+                letter-spacing: 0.5px; }
+  .kpi-value { font-size: 22px; font-weight: bold; }
+  .kpi-sub { font-size: 11px; color: #484f58; margin-top: 4px; }
+  .pos { color: #2ecc71; }
+  .neg { color: #e74c3c; }
+  .neu { color: #58a6ff; }
+  .warn { color: #f39c12; }
+  .chart-lg { height: 340px; margin-top: 18px; }
+  .chart-md { height: 240px; margin-top: 18px; }
+  .chart-sm { height: 180px; margin-top: 18px; }
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 14px; }
+  th { background: #21262d; padding: 10px 14px; text-align: left; color: #8b949e;
+        font-weight: 600; font-size: 11px; text-transform: uppercase; }
+  td { padding: 10px 14px; border-bottom: 1px solid #21262d; }
+  tr:hover td { background: #21262d; }
+  .badge { background: #21262d; border: 1px solid #30363d; border-radius: 4px;
+            padding: 2px 7px; font-size: 11px; color: #a5d6ff; }
+  .risk-bar { display: flex; gap: 12px; margin-top: 14px; }
+  .risk-item { flex: 1; background: #0d1117; border-radius: 6px; padding: 14px;
+                border: 1px solid #21262d; text-align: center; }
+  .risk-label { font-size: 11px; color: #8b949e; }
+  .risk-val { font-size: 17px; font-weight: bold; margin-top: 4px; }
+  .proj-table td:first-child { color: #8b949e; }
+  .proj-table td { font-size: 14px; padding: 8px 14px; }
+  footer { color: #484f58; text-align: center; margin-top: 48px; font-size: 12px;
+            padding-top: 20px; border-top: 1px solid #21262d; }
+  .note { background: #1c2028; border-left: 3px solid #58a6ff; padding: 12px 16px;
+           border-radius: 0 6px 6px 0; font-size: 12px; color: #8b949e; margin-top: 14px; }
+</style>
+</head>
+<body>
+
+<h1>IG Futures — Combined Portfolio Report</h1>
+<p class="subtitle">
+  Generated: 2026-03-21 20:32 &nbsp;|&nbsp;
+  OOS Walk-Forward (12-month train / 3-month test) &nbsp;|&nbsp;
+  ATR Trailing Stop + H4 Daily Bias Filter &nbsp;|&nbsp;
+  Starting Capital: £40,000
+</p>
+
+<!-- ══ PORTFOLIO KPIs ══════════════════════════════════════════════════════ -->
+<div class="section">
+  <h2>Combined Portfolio Performance — 4 Strategies, 1 Shared Account</h2>
+  <div class="kpi-grid">
+    <div class="kpi">
+      <div class="kpi-label">Total OOS Return</div>
+      <div class="kpi-value pos">+83.1%</div>
+      <div class="kpi-sub">£40,000 → £73,246</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Annualised Return</div>
+      <div class="kpi-value pos">+63.0%</div>
+      <div class="kpi-sub">compounded per year</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Sharpe Ratio</div>
+      <div class="kpi-value" style="color:#2ecc71">2.15</div>
+      <div class="kpi-sub">risk-adjusted return</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Max Drawdown</div>
+      <div class="kpi-value" style="color:#e74c3c">16.7%</div>
+      <div class="kpi-sub">£6,694 peak-to-trough</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Profit Factor</div>
+      <div class="kpi-value neu">1.58</div>
+      <div class="kpi-sub">gross win / gross loss</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Win Rate</div>
+      <div class="kpi-value neu">54.4%</div>
+      <div class="kpi-sub">of 215 total trades</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Avg Expectancy</div>
+      <div class="kpi-value pos">£+155</div>
+      <div class="kpi-sub">per trade</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Total OOS P&L</div>
+      <div class="kpi-value pos">£+33,246</div>
+      <div class="kpi-sub">over OOS test period</div>
+    </div>
+  </div>
+
+  <!-- Portfolio Equity Curve -->
+  <div class="chart-lg">
+    <canvas id="portfolioEquity"></canvas>
+  </div>
+  <script>
+  (function() {
+    var ctx = document.getElementById('portfolioEquity').getContext('2d');
+    new Chart(ctx, {
+      type: 'line',
+      data: {
+        labels: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 175, 176, 177, 178, 179, 180, 181, 182, 183, 184, 185, 186, 187, 188, 189, 190, 191, 192, 193, 194, 195, 196, 197, 198, 199, 200, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215],
+        datasets: [
+          {
+            label: 'Portfolio Equity (£)',
+            data: [40000.0, 39392.52, 39199.47, 39433.84, 40134.37, 40419.14, 41839.27, 41210.77, 42816.58, 42997.21, 43158.39, 44612.1, 44004.14, 44212.11, 43500.4, 42840.6, 43226.14, 44660.17, 46123.62, 45465.25, 44847.85, 44217.67, 43561.77, 42906.37, 43387.46, 44904.13, 45314.47, 44657.29, 44014.04, 45404.37, 45934.99, 45284.77, 45756.29, 45125.86, 45809.78, 47316.82, 47417.31, 46761.66, 48165.96, 48475.52, 47850.17, 48519.46, 48448.21, 48345.49, 47716.49, 47998.97, 49483.45, 50926.59, 50282.19, 50315.82, 50593.61, 52054.67, 51473.59, 50892.14, 50383.99, 49720.89, 49857.23, 49206.1, 48492.67, 49060.47, 48403.31, 47763.26, 46771.92, 47053.95, 46910.76, 46264.34, 45952.18, 46926.49, 44794.39, 44077.31, 43343.26, 43941.28, 43371.87, 44775.34, 45566.38, 45118.79, 45151.79, 45233.83, 44617.65, 45318.11, 46681.95, 46062.02, 45213.09, 45881.15, 46634.23, 47053.17, 48555.61, 47932.99, 47337.71, 46714.89, 47163.04, 46545.64, 45958.84, 46023.79, 45884.13, 45220.28, 44677.62, 44931.04, 45313.86, 46604.03, 46314.93, 45669.15, 45995.98, 47472.38, 46847.6, 48244.53, 47621.63, 47783.15, 47168.4, 48571.3, 47954.72, 47659.36, 47097.27, 46497.97, 45898.4, 47863.31, 48031.79, 47439.24, 46860.26, 46933.18, 47551.14, 46983.94, 47895.42, 48354.16, 48538.04, 49010.06, 48873.21, 49087.36, 49203.18, 48486.96, 48831.83, 50328.09, 49708.02, 51094.47, 52539.47, 51864.63, 51854.25, 52270.29, 51645.36, 53095.74, 54436.12, 54880.42, 54189.8, 53527.2, 52873.78, 52852.95, 53019.9, 52427.23, 52582.77, 52693.3, 52059.8, 51378.1, 51891.49, 52684.08, 52730.37, 54243.48, 54804.72, 54119.84, 53381.07, 54948.6, 56294.92, 56917.41, 56614.97, 57384.72, 56671.02, 57660.51, 59315.55, 60706.31, 60084.04, 59339.16, 58700.42, 60172.94, 59727.15, 59962.05, 59974.79, 60990.98, 60240.1, 60317.18, 60359.4, 60890.35, 62083.08, 61483.48, 62176.98, 61575.05, 61939.08, 62214.77, 62468.91, 63209.6, 64608.27, 63991.76, 63339.28, 64666.99, 64029.74, 65541.99, 66938.4, 67216.66, 68153.19, 69623.44, 71108.86, 70948.94, 71184.17, 71076.38, 72557.43, 74175.88, 75195.62, 74481.72, 73786.12, 73084.61, 73390.98, 72751.05, 72057.13, 71409.56, 72875.97, 72873.96, 73220.6, 73246.46],
+            borderColor: '#2ecc71',
+            backgroundColor: 'rgba(46,204,113,0.06)',
+            borderWidth: 2.5,
+            fill: true,
+            pointRadius: 0,
+            tension: 0.15
+          },
+          {
+            label: 'Starting Capital',
+            data: Array(216).fill(40000.0),
+            borderColor: '#484f58',
+            borderDash: [6, 4],
+            borderWidth: 1.2,
+            fill: false,
+            pointRadius: 0,
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { position: 'top', labels: { color: '#8b949e' } } },
+        scales: {
+          y: {
+            ticks: { callback: v => '£' + v.toLocaleString(), color: '#8b949e' },
+            grid: { color: '#21262d' }
+          },
+          x: { display: false }
+        }
+      }
+    });
+  })();
+  </script>
+</div>
+
+<!-- ══ DAILY & WEEKLY P&L ══════════════════════════════════════════════════ -->
+<div class="section">
+  <h2>Daily &amp; Weekly P&L</h2>
+  <div class="risk-bar" style="margin-bottom:16px">
+    <div class="risk-item">
+      <div class="risk-label">Avg Daily P&L</div>
+      <div class="risk-val pos">£+210</div>
+    </div>
+    <div class="risk-item">
+      <div class="risk-label">Avg Weekly P&L</div>
+      <div class="risk-val pos">£+504</div>
+    </div>
+    <div class="risk-item">
+      <div class="risk-label">Avg Monthly P&L</div>
+      <div class="risk-val pos">£+2,216</div>
+    </div>
+    <div class="risk-item">
+      <div class="risk-label">Avg Win / Avg Loss</div>
+      <div class="risk-val">£+773 / £583</div>
+    </div>
+  </div>
+  <div class="two-col">
+    <div>
+      <h3>Daily P&L</h3>
+      <div class="chart-md">
+        <canvas id="dailyPnl"></canvas>
+      </div>
+    </div>
+    <div>
+      <h3>Weekly P&L</h3>
+      <div class="chart-md">
+        <canvas id="weeklyPnl"></canvas>
+      </div>
+    </div>
+  </div>
+  <script>
+  (function() {
+    var ctx1 = document.getElementById('dailyPnl').getContext('2d');
+    new Chart(ctx1, {
+      type: 'bar',
+      data: {
+        labels: ["2024-11-01", "2024-11-04", "2024-11-07", "2024-11-12", "2024-11-19", "2024-11-22", "2024-12-09", "2024-12-12", "2024-12-13", "2024-12-18", "2024-12-19", "2024-12-20", "2024-12-26", "2024-12-30", "2025-01-02", "2025-01-03", "2025-01-06", "2025-01-07", "2025-01-08", "2025-01-10", "2025-01-13", "2025-01-15", "2025-01-16", "2025-01-17", "2025-01-21", "2025-01-24", "2025-01-30", "2025-02-03", "2025-02-11", "2025-02-17", "2025-02-19", "2025-02-25", "2025-03-03", "2025-03-04", "2025-03-07", "2025-03-10", "2025-03-11", "2025-03-14", "2025-03-20", "2025-03-21", "2025-03-27", "2025-03-28", "2025-04-02", "2025-04-03", "2025-04-07", "2025-04-08", "2025-04-09", "2025-04-10", "2025-04-11", "2025-04-14", "2025-04-16", "2025-04-17", "2025-04-21", "2025-04-22", "2025-04-25", "2025-05-05", "2025-05-06", "2025-05-08", "2025-05-11", "2025-05-15", "2025-05-20", "2025-05-22", "2025-05-23", "2025-05-27", "2025-05-29", "2025-05-30", "2025-06-02", "2025-06-05", "2025-06-11", "2025-06-13", "2025-06-16", "2025-06-18", "2025-06-19", "2025-06-23", "2025-06-26", "2025-06-27", "2025-07-01", "2025-07-03", "2025-07-07", "2025-07-09", "2025-07-11", "2025-07-15", "2025-07-16", "2025-07-17", "2025-07-18", "2025-07-22", "2025-07-23", "2025-07-24", "2025-07-25", "2025-08-11", "2025-08-13", "2025-08-20", "2025-08-21", "2025-08-22", "2025-08-27", "2025-08-29", "2025-09-01", "2025-09-02", "2025-09-04", "2025-09-05", "2025-09-07", "2025-09-08", "2025-09-09", "2025-09-10", "2025-09-11", "2025-09-15", "2025-09-16", "2025-09-17", "2025-09-22", "2025-09-23", "2025-09-26", "2025-09-29", "2025-10-01", "2025-10-02", "2025-10-03", "2025-10-06", "2025-10-08", "2025-10-09", "2025-10-10", "2025-10-14", "2025-10-15", "2025-10-16", "2025-10-17", "2025-10-20", "2025-10-21", "2025-10-22", "2025-10-24", "2025-11-06", "2025-11-12", "2025-11-13", "2025-11-14", "2025-11-18", "2025-11-19", "2025-11-25", "2025-12-01", "2025-12-03", "2025-12-04", "2025-12-05", "2025-12-09", "2025-12-11", "2025-12-12", "2025-12-19", "2025-12-23", "2025-12-26", "2025-12-30", "2025-12-31", "2026-01-04", "2026-01-05", "2026-01-07", "2026-01-08", "2026-01-09", "2026-01-12", "2026-01-13", "2026-01-16", "2026-01-19", "2026-01-21", "2026-01-23", "2026-01-26"],
+        datasets: [{
+          label: 'Daily P&L (£)',
+          data: [-607.48, -193.06, 234.37, 700.53, 284.77, 1420.13, 977.31, 180.62, 161.18, 1453.71, -607.96, 207.97, -1371.5, 1819.56, -658.37, 846.05, -630.18, -1311.3, 481.09, 1927.01, -657.17, 747.08, 530.62, -1280.65, 471.52, 1635.8, 1713.85, -625.35, 669.3, -71.26, -102.71, -629.0, 1766.96, 1443.14, 33.64, -644.4, 277.79, -209.62, 136.34, -663.1, -651.12, -145.64, -1297.21, -991.34, 138.85, -646.42, -312.16, -2849.19, 974.31, -734.04, -569.41, 598.02, 1403.47, 343.44, 115.04, -616.18, 700.46, 1363.84, -619.92, -180.88, 418.94, 753.08, 1502.44, -622.63, -1218.1, -617.39, -586.8, 64.94, -139.66, -663.85, -94.51, 253.42, 1672.99, -608.05, -624.77, 3034.85, -622.9, 1402.9, -614.75, -616.58, -857.45, -599.3, -431.1, -1171.53, 1470.63, 911.49, 458.74, 1273.85, 77.31, 115.82, -716.22, 344.87, -620.07, 1496.26, 2831.45, -269.18, 1450.38, 715.45, 444.3, -1353.22, -653.42, -20.82, 166.95, -326.61, -633.5, -681.7, 792.6, 46.29, 1513.1, 1074.63, -1423.65, 1567.53, 320.04, -713.7, 2116.07, 989.49, 1655.05, 23.61, 833.78, 234.9, -445.8, 1016.19, 12.74, -750.88, 77.08, 573.17, 1192.73, -599.6, 693.5, -601.92, 364.02, 275.69, 254.14, 740.69, 1398.67, -616.51, -652.47, -637.25, 1327.71, 2908.66, 278.26, 1470.25, 936.53, -159.91, 1485.42, 235.23, -107.79, 1481.05, 1618.45, -713.9, -695.6, 318.23, 306.36, -1333.85, -647.58, 1464.4, 346.64, 25.86],
+          backgroundColor: ["rgba(231,76,60,0.7)", "rgba(231,76,60,0.7)", "rgba(46,204,113,0.7)", "rgba(46,204,113,0.7)", "rgba(46,204,113,0.7)", "rgba(46,204,113,0.7)", "rgba(46,204,113,0.7)", "rgba(46,204,113,0.7)", "rgba(46,204,113,0.7)", "rgba(46,204,113,0.7)", "rgba(231,76,60,0.7)", "rgba(46,204,113,0.7)", "rgba(231,76,60,0.7)", "rgba(46,204,113,0.7)", "rgba(231,76,60,0.7)", "rgba(46,204,113,0.7)", "rgba(231,76,60,0.7)", "rgba(231,76,60,0.7)", "rgba(46,204,113,0.7)", "rgba(46,204,113,0.7)", "rgba(231,76,60,0.7)", "rgba(46,204,113,0.7)", "rgba(46,204,113,0.7)", "rgba(231,76,60,0.7)", "rgba(46,204,113,0.7)", "rgba(46,204,113,0.7)", "rgba(46,204,113,0.7)", "rgba(231,76,60,0.7)", "rgba(46,204,113,0.7)", "rgba(231,76,60,0.7)", "rgba(231,76,60,0.7)", "rgba(231,76,60,0.7)", "rgba(46,204,113,0.7)", "rgba(46,204,113,0.7)", "rgba(46,204,113,0.7)", "rgba(231,76,60,0.7)", "rgba(46,204,113,0.7)", "rgba(231,76,60,0.7)", "rgba(46,204,113,0.7)", "rgba(231,76,60,0.7)", "rgba(231,76,60,0.7)", "rgba(231,76,60,0.7)", "rgba(231,76,60,0.7)", "rgba(231,76,60,0.7)", "rgba(46,204,113,0.7)", "rgba(231,76,60,0.7)", "rgba(231,76,60,0.7)", "rgba(231,76,60,0.7)", "rgba(46,204,113,0.7)", "rgba(231,76,60,0.7)", "rgba(231,76,60,0.7)", "rgba(46,204,113,0.7)", "rgba(46,204,113,0.7)", "rgba(46,204,113,0.7)", "rgba(46,204,113,0.7)", "rgba(231,76,60,0.7)", "rgba(46,204,113,0.7)", "rgba(46,204,113,0.7)", "rgba(231,76,60,0.7)", "rgba(231,76,60,0.7)", "rgba(46,204,113,0.7)", "rgba(46,204,113,0.7)", "rgba(46,204,113,0.7)", "rgba(231,76,60,0.7)", "rgba(231,76,60,0.7)", "rgba(231,76,60,0.7)", "rgba(231,76,60,0.7)", "rgba(46,204,113,0.7)", "rgba(231,76,60,0.7)", "rgba(231,76,60,0.7)", "rgba(231,76,60,0.7)", "rgba(46,204,113,0.7)", "rgba(46,204,113,0.7)", "rgba(231,76,60,0.7)", "rgba(231,76,60,0.7)", "rgba(46,204,113,0.7)", "rgba(231,76,60,0.7)", "rgba(46,204,113,0.7)", "rgba(231,76,60,0.7)", "rgba(231,76,60,0.7)", "rgba(231,76,60,0.7)", "rgba(231,76,60,0.7)", "rgba(231,76,60,0.7)", "rgba(231,76,60,0.7)", "rgba(46,204,113,0.7)", "rgba(46,204,113,0.7)", "rgba(46,204,113,0.7)", "rgba(46,204,113,0.7)", "rgba(46,204,113,0.7)", "rgba(46,204,113,0.7)", "rgba(231,76,60,0.7)", "rgba(46,204,113,0.7)", "rgba(231,76,60,0.7)", "rgba(46,204,113,0.7)", "rgba(46,204,113,0.7)", "rgba(231,76,60,0.7)", "rgba(46,204,113,0.7)", "rgba(46,204,113,0.7)", "rgba(46,204,113,0.7)", "rgba(231,76,60,0.7)", "rgba(231,76,60,0.7)", "rgba(231,76,60,0.7)", "rgba(46,204,113,0.7)", "rgba(231,76,60,0.7)", "rgba(231,76,60,0.7)", "rgba(231,76,60,0.7)", "rgba(46,204,113,0.7)", "rgba(46,204,113,0.7)", "rgba(46,204,113,0.7)", "rgba(46,204,113,0.7)", "rgba(231,76,60,0.7)", "rgba(46,204,113,0.7)", "rgba(46,204,113,0.7)", "rgba(231,76,60,0.7)", "rgba(46,204,113,0.7)", "rgba(46,204,113,0.7)", "rgba(46,204,113,0.7)", "rgba(46,204,113,0.7)", "rgba(46,204,113,0.7)", "rgba(46,204,113,0.7)", "rgba(231,76,60,0.7)", "rgba(46,204,113,0.7)", "rgba(46,204,113,0.7)", "rgba(231,76,60,0.7)", "rgba(46,204,113,0.7)", "rgba(46,204,113,0.7)", "rgba(46,204,113,0.7)", "rgba(231,76,60,0.7)", "rgba(46,204,113,0.7)", "rgba(231,76,60,0.7)", "rgba(46,204,113,0.7)", "rgba(46,204,113,0.7)", "rgba(46,204,113,0.7)", "rgba(46,204,113,0.7)", "rgba(46,204,113,0.7)", "rgba(231,76,60,0.7)", "rgba(231,76,60,0.7)", "rgba(231,76,60,0.7)", "rgba(46,204,113,0.7)", "rgba(46,204,113,0.7)", "rgba(46,204,113,0.7)", "rgba(46,204,113,0.7)", "rgba(46,204,113,0.7)", "rgba(231,76,60,0.7)", "rgba(46,204,113,0.7)", "rgba(46,204,113,0.7)", "rgba(231,76,60,0.7)", "rgba(46,204,113,0.7)", "rgba(46,204,113,0.7)", "rgba(231,76,60,0.7)", "rgba(231,76,60,0.7)", "rgba(46,204,113,0.7)", "rgba(46,204,113,0.7)", "rgba(231,76,60,0.7)", "rgba(231,76,60,0.7)", "rgba(46,204,113,0.7)", "rgba(46,204,113,0.7)", "rgba(46,204,113,0.7)"],
+          borderWidth: 0,
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        scales: {
+          y: { ticks: { callback: v => '£' + v.toLocaleString(), color: '#8b949e' },
+               grid: { color: '#21262d' } },
+          x: { display: false }
+        }
+      }
+    });
+    var ctx2 = document.getElementById('weeklyPnl').getContext('2d');
+    new Chart(ctx2, {
+      type: 'bar',
+      data: {
+        labels: ["2024-11-03", "2024-11-10", "2024-11-17", "2024-11-24", "2024-12-01", "2024-12-08", "2024-12-15", "2024-12-22", "2024-12-29", "2025-01-05", "2025-01-12", "2025-01-19", "2025-01-26", "2025-02-02", "2025-02-09", "2025-02-16", "2025-02-23", "2025-03-02", "2025-03-09", "2025-03-16", "2025-03-23", "2025-03-30", "2025-04-06", "2025-04-13", "2025-04-20", "2025-04-27", "2025-05-04", "2025-05-11", "2025-05-18", "2025-05-25", "2025-06-01", "2025-06-08", "2025-06-15", "2025-06-22", "2025-06-29", "2025-07-06", "2025-07-13", "2025-07-20", "2025-07-27", "2025-08-03", "2025-08-10", "2025-08-17", "2025-08-24", "2025-08-31", "2025-09-07", "2025-09-14", "2025-09-21", "2025-09-28", "2025-10-05", "2025-10-12", "2025-10-19", "2025-10-26", "2025-11-02", "2025-11-09", "2025-11-16", "2025-11-23", "2025-11-30", "2025-12-07", "2025-12-14", "2025-12-21", "2025-12-28", "2026-01-04", "2026-01-11", "2026-01-18", "2026-01-25", "2026-02-01"],
+        datasets: [{
+          label: 'Weekly P&L (£)',
+          data: [-607.48, 41.32, 700.53, 1704.9, 0.0, 0.0, 1319.12, 1053.72, -1371.5, 2007.24, 466.62, -660.13, 2107.32, 1713.85, -625.35, 669.3, -173.97, -629.0, 3243.73, -576.23, -526.76, -796.76, -2288.55, -2694.61, -705.44, 1861.95, 0.0, 828.2, -180.88, 2674.46, -2458.12, -521.86, -803.51, 1831.89, 1802.02, 780.0, -2088.78, -731.29, 2721.39, 0.0, 0.0, -600.41, 1221.06, 2562.27, 603.49, -813.98, 157.19, 1164.09, 3289.95, 3501.93, 818.04, 1092.1, 0.0, -599.6, 455.6, 529.83, 740.69, -507.57, 4514.63, 1470.25, 776.62, 1612.85, 1690.0, -709.25, 1163.46, 25.86],
+          backgroundColor: ["rgba(231,76,60,0.8)", "rgba(46,204,113,0.8)", "rgba(46,204,113,0.8)", "rgba(46,204,113,0.8)", "rgba(46,204,113,0.8)", "rgba(46,204,113,0.8)", "rgba(46,204,113,0.8)", "rgba(46,204,113,0.8)", "rgba(231,76,60,0.8)", "rgba(46,204,113,0.8)", "rgba(46,204,113,0.8)", "rgba(231,76,60,0.8)", "rgba(46,204,113,0.8)", "rgba(46,204,113,0.8)", "rgba(231,76,60,0.8)", "rgba(46,204,113,0.8)", "rgba(231,76,60,0.8)", "rgba(231,76,60,0.8)", "rgba(46,204,113,0.8)", "rgba(231,76,60,0.8)", "rgba(231,76,60,0.8)", "rgba(231,76,60,0.8)", "rgba(231,76,60,0.8)", "rgba(231,76,60,0.8)", "rgba(231,76,60,0.8)", "rgba(46,204,113,0.8)", "rgba(46,204,113,0.8)", "rgba(46,204,113,0.8)", "rgba(231,76,60,0.8)", "rgba(46,204,113,0.8)", "rgba(231,76,60,0.8)", "rgba(231,76,60,0.8)", "rgba(231,76,60,0.8)", "rgba(46,204,113,0.8)", "rgba(46,204,113,0.8)", "rgba(46,204,113,0.8)", "rgba(231,76,60,0.8)", "rgba(231,76,60,0.8)", "rgba(46,204,113,0.8)", "rgba(46,204,113,0.8)", "rgba(46,204,113,0.8)", "rgba(231,76,60,0.8)", "rgba(46,204,113,0.8)", "rgba(46,204,113,0.8)", "rgba(46,204,113,0.8)", "rgba(231,76,60,0.8)", "rgba(46,204,113,0.8)", "rgba(46,204,113,0.8)", "rgba(46,204,113,0.8)", "rgba(46,204,113,0.8)", "rgba(46,204,113,0.8)", "rgba(46,204,113,0.8)", "rgba(46,204,113,0.8)", "rgba(231,76,60,0.8)", "rgba(46,204,113,0.8)", "rgba(46,204,113,0.8)", "rgba(46,204,113,0.8)", "rgba(231,76,60,0.8)", "rgba(46,204,113,0.8)", "rgba(46,204,113,0.8)", "rgba(46,204,113,0.8)", "rgba(46,204,113,0.8)", "rgba(46,204,113,0.8)", "rgba(231,76,60,0.8)", "rgba(46,204,113,0.8)", "rgba(46,204,113,0.8)"],
+          borderWidth: 0,
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        scales: {
+          y: { ticks: { callback: v => '£' + v.toLocaleString(), color: '#8b949e' },
+               grid: { color: '#21262d' } },
+          x: { ticks: { color: '#484f58', maxRotation: 45 },
+               grid: { display: false } }
+        }
+      }
+    });
+  })();
+  </script>
+</div>
+
+<!-- ══ DRAWDOWN ══════════════════════════════════════════════════════════════ -->
+<div class="section">
+  <h2>Drawdown Analysis</h2>
+  <div class="two-col">
+    <div>
+      <div class="risk-bar" style="flex-direction:column; gap:8px;">
+        <div class="risk-item">
+          <div class="risk-label">Max Drawdown (OOS)</div>
+          <div class="risk-val" style="color:#e74c3c">16.7%  =  £6,694</div>
+        </div>
+        <div class="risk-item">
+          <div class="risk-label">Global Halt Gate (−15%)</div>
+          <div class="risk-val neg">£34,000</div>
+        </div>
+        <div class="risk-item">
+          <div class="risk-label">Daily Loss Limit (−3%)</div>
+          <div class="risk-val warn">£1,200</div>
+        </div>
+        <div class="risk-item">
+          <div class="risk-label">Weekly Loss Limit (−8%)</div>
+          <div class="risk-val warn">£3,200</div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="chart-md">
+        <canvas id="drawdownChart"></canvas>
+      </div>
+    </div>
+  </div>
+  <script>
+  (function() {
+    var ctx = document.getElementById('drawdownChart').getContext('2d');
+    new Chart(ctx, {
+      type: 'line',
+      data: {
+        labels: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 175, 176, 177, 178, 179, 180, 181, 182, 183, 184, 185, 186, 187, 188, 189, 190, 191, 192, 193, 194, 195, 196, 197, 198, 199, 200, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215],
+        datasets: [{
+          label: 'Drawdown %',
+          data: [0.0, 1.519, 2.001, 1.415, 0.0, 0.0, 0.0, 1.502, 0.0, 0.0, 0.0, 0.0, 1.363, 0.897, 2.492, 3.971, 3.107, 0.0, 0.0, 1.427, 2.766, 4.132, 5.554, 6.975, 5.932, 2.644, 1.754, 3.179, 4.574, 1.559, 0.409, 1.819, 0.796, 2.163, 0.68, 0.0, 0.0, 1.383, 0.0, 0.0, 1.29, 0.0, 0.147, 0.359, 1.655, 1.073, 0.0, 0.0, 1.265, 1.199, 0.654, 0.0, 1.116, 2.233, 3.209, 4.483, 4.221, 5.472, 6.843, 5.752, 7.014, 8.244, 10.148, 9.607, 9.882, 11.124, 11.723, 9.852, 13.947, 15.325, 16.735, 15.586, 16.68, 13.984, 12.464, 13.324, 13.261, 13.103, 14.287, 12.941, 10.321, 11.512, 13.143, 11.86, 10.413, 9.608, 6.722, 7.918, 9.062, 10.258, 9.397, 10.583, 11.71, 11.586, 11.854, 13.129, 14.172, 13.685, 12.949, 10.471, 11.026, 12.267, 11.639, 8.803, 10.003, 7.319, 8.516, 8.206, 9.387, 6.692, 7.876, 8.444, 9.523, 10.675, 11.827, 8.052, 7.728, 8.867, 9.979, 9.839, 8.652, 9.741, 7.99, 7.109, 6.756, 5.849, 6.112, 5.7, 5.478, 6.854, 6.191, 3.317, 4.508, 1.845, 0.0, 1.284, 1.304, 0.512, 1.702, 0.0, 0.0, 0.0, 1.258, 2.466, 3.656, 3.694, 3.39, 4.47, 4.187, 3.985, 5.14, 6.382, 5.446, 4.002, 3.918, 1.161, 0.138, 1.386, 2.732, 0.0, 0.0, 0.0, 0.531, 0.0, 1.244, 0.0, 0.0, 0.0, 1.025, 2.252, 3.304, 0.879, 1.613, 1.226, 1.205, 0.0, 1.231, 1.105, 1.036, 0.165, 0.0, 0.966, 0.0, 0.968, 0.383, 0.0, 0.0, 0.0, 0.0, 0.954, 1.964, 0.0, 0.985, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.225, 0.0, 0.151, 0.0, 0.0, 0.0, 0.949, 1.874, 2.807, 2.4, 3.251, 4.174, 5.035, 3.085, 3.088, 2.627, 2.592],
+          borderColor: '#e74c3c',
+          backgroundColor: 'rgba(231,76,60,0.12)',
+          borderWidth: 1.5,
+          fill: true,
+          pointRadius: 0,
+          tension: 0.1
+        },
+        {
+          label: '−15% halt gate',
+          data: Array(216).fill(15),
+          borderColor: '#f39c12',
+          borderDash: [6, 3],
+          borderWidth: 1.2,
+          fill: false,
+          pointRadius: 0,
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { position: 'top', labels: { color: '#8b949e' } } },
+        scales: {
+          y: {
+            reverse: false,
+            ticks: { callback: v => v.toFixed(1) + '%', color: '#8b949e' },
+            grid: { color: '#21262d' }
+          },
+          x: { display: false }
+        }
+      }
+    });
+  })();
+  </script>
+  <div class="note">
+    The drawdown chart shows how far the portfolio dropped from its peak at each point.
+    Trading halts automatically when any gate is breached — protecting the £40,000 base.
+  </div>
+</div>
+
+<!-- ══ CAPITAL GROWTH PROJECTION ════════════════════════════════════════════ -->
+<div class="section">
+  <h2>Capital Growth Projection (Compounded)</h2>
+  <div class="two-col">
+    <div>
+      <div class="chart-md">
+        <canvas id="growthChart"></canvas>
+      </div>
+    </div>
+    <div>
+      <h3>Projected Balances at 63.0% p.a.</h3>
+      <table class="proj-table">
+        <thead><tr><th>Period</th><th>Capital</th><th>Gain</th><th>Return</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>1M</td>
+            <td style="color:#c9d1d9">£41,663</td>
+            <td style="color:#2ecc71">+£1,663</td>
+            <td style="color:#2ecc71">+4.2%</td>
+          </tr>
+          <tr>
+            <td>3M</td>
+            <td style="color:#c9d1d9">£45,200</td>
+            <td style="color:#2ecc71">+£5,200</td>
+            <td style="color:#2ecc71">+13.0%</td>
+          </tr>
+          <tr>
+            <td>6M</td>
+            <td style="color:#c9d1d9">£51,075</td>
+            <td style="color:#2ecc71">+£11,075</td>
+            <td style="color:#2ecc71">+27.7%</td>
+          </tr>
+          <tr>
+            <td>1Y</td>
+            <td style="color:#c9d1d9">£65,217</td>
+            <td style="color:#2ecc71">+£25,217</td>
+            <td style="color:#2ecc71">+63.0%</td>
+          </tr>
+          <tr>
+            <td>18M</td>
+            <td style="color:#c9d1d9">£83,275</td>
+            <td style="color:#2ecc71">+£43,275</td>
+            <td style="color:#2ecc71">+108.2%</td>
+          </tr>
+          <tr>
+            <td>2Y</td>
+            <td style="color:#c9d1d9">£106,332</td>
+            <td style="color:#2ecc71">+£66,332</td>
+            <td style="color:#2ecc71">+165.8%</td>
+          </tr>
+          <tr>
+            <td>3Y</td>
+            <td style="color:#c9d1d9">£173,368</td>
+            <td style="color:#2ecc71">+£133,368</td>
+            <td style="color:#2ecc71">+333.4%</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <script>
+  (function() {
+    var ctx = document.getElementById('growthChart').getContext('2d');
+    new Chart(ctx, {
+      type: 'bar',
+      data: {
+        labels: ["1M", "3M", "6M", "1Y", "18M", "2Y", "3Y"],
+        datasets: [
+          {
+            label: 'Projected Balance (£)',
+            data: [41663.13, 45199.72, 51075.36, 65217.31, 83274.94, 106332.44, 173367.9],
+            backgroundColor: 'rgba(46,204,113,0.5)',
+            borderColor: '#2ecc71',
+            borderWidth: 1.5,
+            borderRadius: 4,
+          },
+          {
+            label: 'Starting Capital',
+            data: Array(7).fill(40000.0),
+            backgroundColor: 'rgba(72,79,88,0.4)',
+            borderColor: '#484f58',
+            borderWidth: 1,
+            borderRadius: 4,
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { position: 'top', labels: { color: '#8b949e' } } },
+        scales: {
+          y: { ticks: { callback: v => '£' + v.toLocaleString(), color: '#8b949e' },
+               grid: { color: '#21262d' } },
+          x: { ticks: { color: '#8b949e' }, grid: { display: false } }
+        }
+      }
+    });
+  })();
+  </script>
+</div>
+
+<!-- ══ PER-INSTRUMENT BREAKDOWN ══════════════════════════════════════════════ -->
+<div class="section">
+  <h2>Per-Instrument OOS Performance</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Market</th><th>Strategy</th><th>Trades</th>
+        <th>Win Rate</th><th>Total P&L</th><th>Profit Factor</th><th></th>
+      </tr>
+    </thead>
+    <tbody>
+            <tr>
+                <td>DAX 40</td>
+                <td><span class="badge">MACD_MOMENTUM</span></td>
+                <td>38</td>
+                <td>47.4%</td>
+                <td style="color:#2ecc71;font-weight:bold">£+7,920</td>
+                <td>1.64</td>
+                <td style="color:#2ecc71">✓</td>
+            </tr>
+            <tr>
+                <td>Dow Jones US30</td>
+                <td><span class="badge">MACD_MOMENTUM</span></td>
+                <td>65</td>
+                <td>52.3%</td>
+                <td style="color:#2ecc71;font-weight:bold">£+6,699</td>
+                <td>1.38</td>
+                <td style="color:#2ecc71">✓</td>
+            </tr>
+            <tr>
+                <td>Gold (XAU/USD)</td>
+                <td><span class="badge">ORB</span></td>
+                <td>112</td>
+                <td>58.0%</td>
+                <td style="color:#2ecc71;font-weight:bold">£+18,628</td>
+                <td>1.69</td>
+                <td style="color:#2ecc71">✓</td>
+            </tr></tbody>
+  </table>
+  <div class="note">
+    All strategies share one £40,000 account. Risk per trade = 1.5% of current equity (£600 at start).
+    Trailing ATR stop + H4 daily bias filter applied. OOS walk-forward: 12-month train / 3-month test windows.
+  </div>
+</div>
+
+<!-- ══ RISK METRICS ══════════════════════════════════════════════════════════ -->
+<div class="section">
+  <h2>Risk Metrics Summary</h2>
+  <div class="risk-bar">
+    <div class="risk-item">
+      <div class="risk-label">Sharpe Ratio</div>
+      <div class="risk-val" style="color:#2ecc71">2.15</div>
+    </div>
+    <div class="risk-item">
+      <div class="risk-label">Sortino Ratio</div>
+      <div class="risk-val pos">3.76</div>
+    </div>
+    <div class="risk-item">
+      <div class="risk-label">Calmar Ratio</div>
+      <div class="risk-val pos">3.77</div>
+    </div>
+    <div class="risk-item">
+      <div class="risk-label">Profit Factor</div>
+      <div class="risk-val neu">1.58</div>
+    </div>
+    <div class="risk-item">
+      <div class="risk-label">Avg Win</div>
+      <div class="risk-val pos">£+773</div>
+    </div>
+    <div class="risk-item">
+      <div class="risk-label">Avg Loss</div>
+      <div class="risk-val neg">£583</div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  IG Futures Multi-Strategy Bot &nbsp;|&nbsp; OOS Walk-Forward Results Only &nbsp;|&nbsp;
+  Past performance does not guarantee future results &nbsp;|&nbsp;
+  Report: 2026-03-21 20:32
+</footer>
+</body>
+</html>

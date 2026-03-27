@@ -1,0 +1,24 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(//Users/my/mayu_solutions/**)",
+      "Bash(chmod +x /Users/my/mayu_solutions/ig_futures/run.sh /Users/my/mayu_solutions/ig_futures/scripts/run_backtest.py /Users/my/mayu_solutions/ig_futures/main.py)",
+      "Bash(python3 -m venv venv)",
+      "Bash(venv/bin/pip install:*)",
+      "Bash(venv/bin/python -c \"import pandas, numpy, yfinance, schedule, requests, statsmodels, yaml; print\\(''All imports OK''\\)\")",
+      "Bash(venv/bin/python scripts/run_backtest.py --years 3)",
+      "Bash(venv/bin/python scripts/run_backtest.py)",
+      "Bash(venv/bin/python main.py --scan-once)",
+      "Bash(wait)",
+      "Bash(venv/bin/python scripts/generate_report.py)",
+      "Bash(venv/bin/python -c \":*)",
+      "Bash(chmod +x /Users/my/mayu_solutions/ig_futures/run.sh)",
+      "Bash(bash -n /Users/my/mayu_solutions/ig_futures/run.sh)",
+      "Bash(./run.sh start:*)",
+      "Bash(./run.sh status:*)"
+    ],
+    "additionalDirectories": [
+      "/Users/my/.claude/projects/-Users-my-mayu-solutions-ig-futures"
+    ]
+  }
+}

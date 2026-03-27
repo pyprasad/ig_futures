@@ -1,0 +1,209 @@
+# ═══════════════════════════════════════════════════════════════
+#  IG Futures Multi-Strategy Trading System — Configuration
+#  Target: 20-30% annual return on £40,000 capital
+# ═══════════════════════════════════════════════════════════════
+
+# ── Account ──────────────────────────────────────────────────
+account:
+  type: DEMO
+  initial_capital: 53594.62  # actual CFD account balance (Z5VPHJ) as of 2026-03-21
+  currency: GBP
+  weekly_target: 500.0       # realistic: ~£465/wk avg based on corrected OOS results
+
+# ── Risk ──────────────────────────────────────────────────────
+risk:
+  risk_per_trade: 0.015        # 1.5% per trade = £600 on £40k
+  kelly_fraction: 0.25         # quarter-Kelly safety cap
+  max_positions: 6             # maximum concurrent open positions
+  max_daily_loss_pct: 0.03     # halt at -3% daily drawdown
+  max_weekly_loss_pct: 0.08    # halt at -8% weekly drawdown
+  max_drawdown_pct: 0.15       # global halt at -15% from peak
+  atr_stop_multiplier: 1.5     # stop = 1.5 × ATR
+  atr_tp_multiplier: 3.5       # target = 3.5 × ATR  (2.33:1 R:R)
+  min_rrr: 2.0                 # minimum reward-to-risk ratio
+
+# ── Data ──────────────────────────────────────────────────────
+data:
+  resolution: HOUR
+  lookback_bars: 250
+  cache_max_age_hours: 3
+  dukascopy_symbols:
+    GBRIDXGBP:   IX.D.FTSE.DAILY.IP
+    DEUIDXEUR:   IX.D.DAX.DAILY.IP
+    USA30IDXUSD: IX.D.DOW.DAILY.IP
+    XAUUSD:      CS.D.USCGC.TODAY.IP
+    USOIL:       CC.D.CL.USS.IP
+    GBPUSD:      CS.D.GBPUSD.CFD.IP
+    JPNIDXJPY:   IX.D.NIKKEI.DAILY.IP
+
+# ── Markets watchlist ─────────────────────────────────────────
+# Full research OOS results (2023-2026 H1 yfinance data, BacktesterV2 ATR trailing + H4 bias):
+#   FTSE MACD:    +73.3% Ann, Sharpe 2.82, MaxDD  7.3%  ← TOP — re-enabled
+#   Gold ORB:     +57.3% Ann, Sharpe 2.38, MaxDD 11.7%  ← excellent
+#   NASDAQ ORB:   +26.4% Ann, Sharpe 1.28, MaxDD  6.8%  ← newly added
+#   US30 EMA:     +13.8% Ann, Sharpe 0.72, MaxDD  5.2%  ← switched from MACD
+#   DAX MACD:     +10.4% Ann, Sharpe 0.35, MaxDD 12.5%  ← marginal, monitor
+#   GBP/USD ORB:   -9.0% Ann, Sharpe -1.44             ← REMOVED (unprofitable)
+watchlist:
+  - IX.D.FTSE.DAILY.IP    # MACD_MOM: +73.3% Ann, Sharpe 2.82 — top performer
+  - CS.D.USCGC.TODAY.IP   # ORB:      +57.3% Ann, Sharpe 2.38 — confirmed
+  - IX.D.NASDAQ.CASH.IP   # ORB:      +26.4% Ann, Sharpe 1.28 — newly validated
+  - IX.D.DOW.DAILY.IP     # EMA_MOM:  +13.8% Ann, Sharpe 0.72
+  - IX.D.DAX.DAILY.IP     # MACD_MOM: +10.4% Ann, Sharpe 0.35 — marginal
+
+markets:
+  IX.D.FTSE.DAILY.IP:
+    name: FTSE 100
+    dukascopy_symbol: GBRIDXGBP
+    yfinance_ticker: "^FTSE"
+    spread_pts: 1.0
+    min_deal_size: 0.5
+    currency: GBP
+    open_hour_utc: 8
+    # MACD Momentum: +73.3% Ann, Sharpe 2.82, MaxDD 7.3% — top strategy across all markets
+    strategies: [macd_momentum]
+
+  CS.D.USCGC.TODAY.IP:
+    name: Gold
+    dukascopy_symbol: XAUUSD
+    yfinance_ticker: "GC=F"
+    spread_pts: 0.5
+    min_deal_size: 0.5
+    currency: USD
+    open_hour_utc: 8
+    # ORB: +57.3% Ann, Sharpe 2.38, MaxDD 11.7% — confirmed top strategy
+    strategies: [orb]
+
+  IX.D.NASDAQ.CASH.IP:
+    name: NASDAQ 100
+    dukascopy_symbol: USA500IDXUSD
+    yfinance_ticker: "^NDX"
+    spread_pts: 2.0
+    min_deal_size: 0.5
+    currency: USD
+    open_hour_utc: 13
+    # ORB: +26.4% Ann, Sharpe 1.28, MaxDD 6.8% — newly validated
+    strategies: [orb]
+
+  IX.D.DOW.DAILY.IP:
+    name: Dow Jones US30
+    dukascopy_symbol: USA30IDXUSD
+    yfinance_ticker: "^DJI"
+    spread_pts: 4.8
+    min_deal_size: 0.5
+    currency: USD
+    open_hour_utc: 13
+    # EMA Momentum: +13.8% Ann, Sharpe 0.72, MaxDD 5.2% — best for US30
+    strategies: [ema_momentum]
+
+  IX.D.DAX.DAILY.IP:
+    name: DAX 40
+    dukascopy_symbol: DEUIDXEUR
+    yfinance_ticker: "^GDAXI"
+    spread_pts: 1.5
+    min_deal_size: 0.5
+    currency: EUR
+    open_hour_utc: 8
+    # MACD Momentum: +10.4% Ann, Sharpe 0.35, MaxDD 12.5% — marginal, monitor
+    strategies: [macd_momentum]
+
+  # ── Disabled ───────────────────────────────────────────────────────────────
+  # CS.D.GBPUSD.CFD.IP — GBP/USD: -9.0% OOS (ORB), all strategies unprofitable
+  # CC.D.CL.USS.IP — Crude Oil: 0 trades in backtest (spread too wide vs ATR)
+  # IX.D.NIKKEI.DAILY.IP — Nikkei: consistently negative OOS
+
+# ── Strategy parameters ──────────────────────────────────────
+strategies:
+
+  macd_momentum:
+    enabled: true
+    macd_fast: 12
+    macd_slow: 26
+    macd_signal: 9
+    ema_trend: 200
+    volume_min_pct: 0.8
+    session_hours: 10
+
+  ema_momentum:
+    enabled: true
+    ema_fast: 20
+    ema_slow: 50
+    rsi_period: 14
+    rsi_long_min: 42
+    rsi_long_max: 72
+    rsi_short_min: 28
+    rsi_short_max: 58
+    adx_min: 22
+    volume_min_pct: 0.7
+    session_hours: 10
+
+  bb_squeeze:
+    enabled: true
+    bb_period: 20
+    bb_std: 2.0
+    squeeze_lookback: 30
+    session_hours: 11
+
+  orb:
+    enabled: true
+    or_hours: 2
+    session_hours: 8
+
+  asian_momentum:
+    enabled: true
+    # Nikkei close → FTSE/DAX open correlation signal
+    correlation_window: 20
+    correlation_threshold: 0.55
+    momentum_atr_mult: 0.4
+    ema_trend: 50
+
+  intermarket:
+    enabled: false
+    correlation_window: 20
+    z_score_entry: 1.8
+    z_score_exit: 0.3
+
+  london_breakout:
+    enabled: true
+    min_asian_bars: 4          # need at least 4 Asian session bars
+    min_range_atr: 0.5         # Asian range must be ≥ 0.5× ATR
+    max_range_atr: 3.0         # Asian range must be ≤ 3× ATR (avoid news gaps)
+    ema_bias_filter: true      # only trade in EMA(50) direction
+    ema_trend: 50
+    buffer_spreads: 0.5        # entry buffer above/below range
+    rrr: 2.0                   # reward:risk ratio (stop = range, target = 2× range)
+    session_hours: 2           # only trade first 2h of London open
+
+  ny_momentum:
+    enabled: true
+    session_hours: 2           # 13:00–15:00 UTC
+    eu_momentum_atr: 0.8       # EU session must move ≥ 0.8× ATR
+    rsi_long_min: 40
+    rsi_long_max: 75
+    rsi_short_min: 25
+    rsi_short_max: 60
+
+# ── Backtester v2 (ATR Trailing Stop + H4 Bias) ───────────────
+backtest_v2:
+  use_trailing_stop: true
+  trailing_atr_mult: 2.0       # trail at 2× ATR from high-water mark
+  trail_activation_r: 1.0      # activate after 1R profit
+  use_daily_bias: true         # H4 EMA(20) trend filter
+  daily_bias_ema: 20
+  commission_per_side: 2.0     # £2 per side
+
+# ── News filter ───────────────────────────────────────────────
+news_filter:
+  enabled: true
+  blackout_minutes_before: 30
+  blackout_minutes_after: 30
+  post_news_momentum_minutes: 60
+  calendar_url: "https://nfs.faireconomy.media/ff_calendar_thisweek.json"
+
+# ── Backtesting ───────────────────────────────────────────────
+backtest:
+  train_months: 12
+  test_months: 3
+  initial_equity: 40000.0
+  risk_per_trade: 0.015
+  slippage_factor: 0.5

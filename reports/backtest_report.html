@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IG Futures — Backtest Report 2026-03-20</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+         background: #0d1117; color: #c9d1d9; padding: 20px; }
+  h1   { color: #58a6ff; margin-bottom: 8px; }
+  h2   { color: #79c0ff; margin: 24px 0 12px; border-bottom: 1px solid #30363d; padding-bottom: 8px; }
+  .subtitle { color: #8b949e; margin-bottom: 32px; }
+  .portfolio-summary { background: #161b22; border: 1px solid #30363d;
+                        border-radius: 8px; padding: 20px; margin-bottom: 32px; }
+  .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 16px; }
+  .kpi { background: #0d1117; border-radius: 6px; padding: 16px; text-align: center; }
+  .kpi-label { font-size: 12px; color: #8b949e; margin-bottom: 6px; }
+  .kpi-value { font-size: 24px; font-weight: bold; }
+  .kpi-value.pos { color: #2ecc71; }
+  .kpi-value.neg { color: #e74c3c; }
+  .kpi-value.neu { color: #58a6ff; }
+  .market-section { background: #161b22; border: 1px solid #30363d;
+                     border-radius: 8px; padding: 20px; margin-bottom: 24px; }
+  .results-table { width: 100%; border-collapse: collapse; font-size: 13px; margin-bottom: 20px; }
+  .results-table th { background: #21262d; padding: 10px 12px; text-align: left;
+                       color: #8b949e; font-weight: 600; font-size: 11px; text-transform: uppercase; }
+  .results-table td { padding: 10px 12px; border-bottom: 1px solid #21262d; }
+  .results-table tr:hover td { background: #21262d; }
+  .chart-container { height: 280px; margin-top: 16px; }
+  .portfolio-chart { height: 360px; margin-top: 16px; }
+  footer { color: #484f58; text-align: center; margin-top: 40px; font-size: 12px; }
+</style>
+</head>
+<body>
+<h1>IG Futures — Walk-Forward Backtest Report</h1>
+<p class="subtitle">Generated: 2026-03-20 06:46 |
+OOS Walk-Forward (12-month train / 3-month test) | ATR Trailing Stop + H4 Daily Bias Filter</p>
+
+<div class="portfolio-summary">
+  <h2>Combined Portfolio Performance (Best Strategy per Market)</h2>
+  <div class="kpi-grid">
+    <div class="kpi">
+      <div class="kpi-label">Total OOS Return</div>
+      <div class="kpi-value pos">+115.0%</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Annualised Return</div>
+      <div class="kpi-value pos">+51.6%</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Sharpe Ratio</div>
+      <div class="kpi-value pos">3.28</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Max Drawdown</div>
+      <div class="kpi-value pos">7.2%</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Profit Factor</div>
+      <div class="kpi-value neu">1.68</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Win Rate</div>
+      <div class="kpi-value neu">51.3%</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Total Trades</div>
+      <div class="kpi-value neu">232</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Total P&L (£40k start)</div>
+      <div class="kpi-value pos">£+46,009</div>
+    </div>
+  </div>
+  <div class="portfolio-chart">
+    <canvas id="portfolio_chart"></canvas>
+  </div>
+  <script>
+  (function() {
+    var ctx = document.getElementById('portfolio_chart').getContext('2d');
+    new Chart(ctx, {
+      type: 'line',
+      data: {
+        labels: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 175, 176, 177, 178, 179, 180, 181, 182, 183, 184, 185, 186, 187, 188, 189, 190, 191, 192, 193, 194, 195, 196, 197, 198, 199, 200, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232],
+        datasets: [{
+          label: 'Portfolio Equity (£)',
+          data: [40000.0, 41401.74999999999, 41275.27381992042, 42671.93381992042, 42626.99824492815, 42004.59824492816, 41386.81824492815, 42784.40824492814, 43387.92688637591, 42689.39188637592, 44069.32188637593, 45478.16188637593, 44848.40188637593, 48335.97024575093, 47657.84524575091, 48158.11659716544, 47470.50659716543, 48850.10159716542, 48146.65159716542, 47582.10159716541, 46996.331597165416, 48447.331597165416, 49819.65159716542, 49189.75159716542, 49337.997417610546, 48679.797417610556, 48063.27241761055, 49553.71241761055, 50928.27241761055, 52298.52241761054, 51671.47241761054, 51565.092842054, 50890.81784205399, 50283.342842053986, 50090.28364294538, 49477.21864294539, 49711.593612775985, 49059.538612775985, 49363.812050275985, 50064.33887682389, 50349.10690795732, 49676.161907957314, 51096.296907957316, 50467.796907957316, 49795.9169079573, 49134.43690795729, 48553.8169079573, 48734.44154645863, 48887.85228015511, 50341.56228015511, 51677.79228015513, 51069.832280155126, 51277.802009481995, 50566.097419638245, 49906.297419638235, 50291.837163353586, 51725.862163353595, 51069.88216335359, 52533.33216335359, 53902.7021633536, 53294.8221633536, 52677.42216335359, 52092.11216335358, 51436.21216335358, 50780.812163353585, 51261.901695620225, 52778.57669562023, 52105.596695620225, 52515.931022590936, 51858.75602259094, 51215.50602259094, 52605.83102259095, 53989.97102259095, 54520.59356102366, 53870.368561023664, 54341.891021961164, 53711.46602196117, 54395.3867464776, 53698.66674647758, 55089.62674647758, 54433.976746477565, 55841.61674647756, 57245.916746477546, 58650.01174647753, 58959.569439873834, 58334.219439873836, 57685.21943987383, 58354.51590522801, 59833.88590522801, 59146.17090522802, 59074.91479415004, 58972.20027318874, 58343.20027318874, 57676.05527318873, 57958.533119739026, 59401.67311973903, 58757.27311973903, 60368.56811973903, 61829.62311973903, 61248.548119739025, 60667.09811973902, 62025.98311973902, 61362.88311973902, 60709.248119739015, 60058.123119739015, 60625.92162728572, 59985.87162728573, 59842.687719240945, 60816.99787117279, 58684.89240242279, 57950.84845711029, 58548.86730720275, 59918.972307202755, 60710.0114648933, 60485.411123096426, 59869.23612309642, 61021.33612309642, 61721.791884476195, 61101.8668844762, 61769.922079579934, 61099.11207957993, 61852.196183148735, 61229.571183148735, 60634.296183148734, 59979.09618314872, 60427.24375202007, 61777.95375202007, 61676.16212962248, 62058.98398394787, 63533.74398394786, 63860.571676584645, 63235.79667658465, 64632.721676584646, 64009.821676584645, 63343.70167658465, 62728.95167658465, 64116.631676584635, 63500.05667658463, 63204.68831720963, 62605.388317209625, 62005.81331720962, 63970.72933283462, 63378.17933283462, 62799.20433283461, 62872.121500687485, 62304.92150068748, 61602.171500687466, 62513.657174521744, 63902.40717452172, 64361.14563664558, 64833.16313790945, 64877.36394357351, 64187.3039435735, 63538.113943573495, 63653.929182972286, 63998.802012634624, 63378.72701263463, 64765.17701263463, 66166.80701263464, 66582.8520990386, 68033.2270990386, 68477.52898471961, 67814.92898471962, 67161.50398471962, 67328.45247104774, 67630.15848763559, 66996.65848763559, 66314.96122201059, 67107.55838997934, 67153.84621169153, 68666.95121169153, 67968.5512116915, 68529.79298227196, 67844.91798227196, 67106.14356820946, 68673.67356820946, 70019.99856820947, 70642.48191775013, 70340.04246462513, 69626.34246462514, 71054.94246462514, 72044.43446430507, 73699.47946430507, 74983.09946430507, 74360.82946430506, 73615.95446430506, 73850.85558735194, 74867.04483033091, 74116.16983033091, 74193.24651236765, 74724.19597525828, 76203.47597525828, 75643.29597525828, 75043.69597525828, 74448.37597525827, 75807.81597525827, 76501.31872225142, 75899.39372225142, 76263.4166508119, 76539.10899206607, 76793.25082835407, 77533.94002818232, 78932.61002818232, 78268.63502818233, 77616.16002818233, 76978.91002818233, 78491.16002818233, 79887.57002818232, 79212.79502818233, 79491.05692385527, 80427.58934020321, 81897.83934020321, 83383.25434020322, 83223.34155985099, 83458.57115722985, 83350.78014160485, 84831.83014160485, 86450.28014160485, 87470.02313243019, 86756.12313243019, 86060.52313243019, 85359.01313243019, 85665.37691304534, 85025.45191304534, 86366.57191304535, 85672.65191304534, 85025.07691304533, 86491.49191304533, 86489.47465767778, 86836.11679357325, 86169.67679357326, 85504.29679357327, 86008.92325841702],
+          borderColor: '#2ecc71',
+          backgroundColor: 'rgba(46,204,113,0.05)',
+          borderWidth: 2.5,
+          fill: true,
+          pointRadius: 0,
+          tension: 0.1
+        },
+        {
+          label: 'Starting Capital',
+          data: Array(233).fill(40000),
+          borderColor: '#484f58',
+          borderDash: [6, 3],
+          borderWidth: 1,
+          fill: false,
+          pointRadius: 0,
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { position: 'top' } },
+        scales: {
+          y: { ticks: { callback: v => '£' + v.toLocaleString() }, grid: { color: '#21262d' } },
+          x: { display: false }
+        }
+      }
+    });
+  })();
+  </script>
+</div>
+
+
+        <div class="market-section">
+            <h2>FTSE 100</h2>
+            <table class="results-table">
+                <thead>
+                    <tr><th>Strategy</th><th>Trades</th><th>Win Rate</th>
+                    <th>OOS Return</th><th>Ann Return</th><th>Sharpe</th>
+                    <th>Max DD</th><th>Profit Factor</th><th>P&L</th><th></th></tr>
+                </thead>
+                <tbody>
+            <tr>
+                <td>BB_SQUEEZE (v1 fixed TP)</td>
+                <td>40</td>
+                <td>42.5%</td>
+                <td style="color:#2ecc71;font-weight:bold">+17.8%</td>
+                <td style="color:#2ecc71;font-weight:bold">+67.4%</td>
+                <td>2.77</td>
+                <td>6.5%</td>
+                <td>1.46</td>
+                <td>£+7,107</td>
+                <td style="color:#2ecc71">✓</td>
+            </tr>
+            <tr>
+                <td>BB_SQUEEZE (v2 trail+bias)</td>
+                <td>37</td>
+                <td>40.5%</td>
+                <td style="color:#2ecc71;font-weight:bold">+8.7%</td>
+                <td style="color:#2ecc71;font-weight:bold">+32.9%</td>
+                <td>1.62</td>
+                <td>8.4%</td>
+                <td>1.27</td>
+                <td>£+3,483</td>
+                <td style="color:#2ecc71">✓</td>
+            </tr></tbody>
+            </table>
+            <div class="chart-container">
+                <canvas id="chart_IX_D_FTSE_DAILY_IP"></canvas>
+            </div>
+            <script>
+            (function() {
+                var ctx = document.getElementById('chart_IX_D_FTSE_DAILY_IP').getContext('2d');
+                new Chart(ctx, {
+                    type: 'line',
+                    data: {
+                        labels: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40],
+                        datasets: [{
+                            label: 'Equity — BB_SQUEEZE (v1 fixed TP)',
+                            data: [40000.0, 41401.74999999999, 40703.215, 40015.60499999999, 41395.199999999975, 40691.74999999998, 40033.54999999999, 41403.79999999998, 40729.52499999997, 40056.579999999965, 39384.699999999946, 38723.21999999994, 40059.44999999997, 39403.469999999965, 40772.839999999975, 40099.85999999997, 41483.99999999997, 40787.279999999955, 42191.37499999994, 41503.659999999945, 40836.514999999934, 42195.399999999936, 41541.764999999934, 42911.86999999994, 42241.05999999993, 41585.85999999992, 42936.56999999992, 42270.449999999924, 43658.12999999991, 42955.379999999896, 44344.129999999874, 43654.06999999986, 45055.699999999866, 44357.29999999984, 45785.89999999985, 47265.17999999985, 46601.20499999986, 45926.42999999987, 47267.54999999988, 46602.16999999989, 47106.79646484364],
+                            borderColor: '#3498db',
+                            borderWidth: 2,
+                            fill: false,
+                            pointRadius: 0,
+                            tension: 0.1
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        plugins: { legend: { position: 'top' } },
+                        scales: {
+                            y: { ticks: { callback: v => '£' + v.toLocaleString() } }
+                        }
+                    }
+                });
+            })();
+            </script>
+        </div>
+        <div class="market-section">
+            <h2>DAX 40</h2>
+            <table class="results-table">
+                <thead>
+                    <tr><th>Strategy</th><th>Trades</th><th>Win Rate</th>
+                    <th>OOS Return</th><th>Ann Return</th><th>Sharpe</th>
+                    <th>Max DD</th><th>Profit Factor</th><th>P&L</th><th></th></tr>
+                </thead>
+                <tbody>
+            <tr>
+                <td>MACD_MOM (v1 fixed TP)</td>
+                <td>65</td>
+                <td>35.4%</td>
+                <td style="color:#2ecc71;font-weight:bold">+13.3%</td>
+                <td style="color:#2ecc71;font-weight:bold">+27.3%</td>
+                <td>1.40</td>
+                <td>9.2%</td>
+                <td>1.20</td>
+                <td>£+5,301</td>
+                <td style="color:#2ecc71">✓</td>
+            </tr>
+            <tr>
+                <td>MACD_MOM (v2 trail+bias)</td>
+                <td>54</td>
+                <td>42.6%</td>
+                <td style="color:#2ecc71;font-weight:bold">+25.5%</td>
+                <td style="color:#2ecc71;font-weight:bold">+70.0%</td>
+                <td>2.84</td>
+                <td>8.6%</td>
+                <td>1.53</td>
+                <td>£+10,214</td>
+                <td style="color:#2ecc71">✓</td>
+            </tr></tbody>
+            </table>
+            <div class="chart-container">
+                <canvas id="chart_IX_D_DAX_DAILY_IP"></canvas>
+            </div>
+            <script>
+            (function() {
+                var ctx = document.getElementById('chart_IX_D_DAX_DAILY_IP').getContext('2d');
+                new Chart(ctx, {
+                    type: 'line',
+                    data: {
+                        labels: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54],
+                        datasets: [{
+                            label: 'Equity — MACD_MOM (v2 trail+bias)',
+                            data: [40000.0, 39873.523819920425, 41270.18381992043, 40647.783819920434, 40030.00381992043, 41409.93381992044, 40780.17381992044, 44267.74217929544, 43589.61717929543, 44089.888530709955, 43504.11853070996, 44876.438530709966, 44246.538530709964, 45621.09853070996, 44994.04853070996, 44887.66895515342, 44274.60395515343, 43622.54895515343, 43926.82239265343, 44080.23312634991, 43472.35312634991, 42887.0431263499, 44277.3681263499, 44748.8905872874, 46139.8505872874, 45484.200587287385, 46891.84058728738, 46242.84058728737, 47722.21058728737, 47141.13558728737, 46501.08558728737, 44368.98011853737, 43634.93617322487, 44787.03617322487, 46261.796173224866, 48226.712188849866, 47577.52218884986, 46944.02218884986, 46262.32492322486, 45523.55050916236, 45221.11105603736, 46504.731056037366, 45944.551056037366, 45349.23105603736, 46708.67105603736, 48105.08105603736, 49575.33105603735, 51060.746056037366, 52679.196056037355, 51965.29605603737, 51269.69605603736, 51576.059836652516, 50882.13983665251, 50880.12258128496, 50213.68258128497],
+                            borderColor: '#3498db',
+                            borderWidth: 2,
+                            fill: false,
+                            pointRadius: 0,
+                            tension: 0.1
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        plugins: { legend: { position: 'top' } },
+                        scales: {
+                            y: { ticks: { callback: v => '£' + v.toLocaleString() } }
+                        }
+                    }
+                });
+            })();
+            </script>
+        </div>
+        <div class="market-section">
+            <h2>US30</h2>
+            <table class="results-table">
+                <thead>
+                    <tr><th>Strategy</th><th>Trades</th><th>Win Rate</th>
+                    <th>OOS Return</th><th>Ann Return</th><th>Sharpe</th>
+                    <th>Max DD</th><th>Profit Factor</th><th>P&L</th><th></th></tr>
+                </thead>
+                <tbody>
+            <tr>
+                <td>MACD_MOM (v1 fixed TP)</td>
+                <td>30</td>
+                <td>50.0%</td>
+                <td style="color:#2ecc71;font-weight:bold">+26.8%</td>
+                <td style="color:#2ecc71;font-weight:bold">+171.1%</td>
+                <td>5.71</td>
+                <td>5.7%</td>
+                <td>2.19</td>
+                <td>£+10,719</td>
+                <td style="color:#2ecc71">✓</td>
+            </tr>
+            <tr>
+                <td>MACD_MOM (v2 trail+bias)</td>
+                <td>26</td>
+                <td>57.7%</td>
+                <td style="color:#2ecc71;font-weight:bold">+26.2%</td>
+                <td style="color:#2ecc71;font-weight:bold">+209.1%</td>
+                <td>7.19</td>
+                <td>2.6%</td>
+                <td>2.97</td>
+                <td>£+10,488</td>
+                <td style="color:#2ecc71">✓</td>
+            </tr>
+            <tr>
+                <td>ORB (v1 fixed TP)</td>
+                <td>63</td>
+                <td>44.4%</td>
+                <td style="color:#2ecc71;font-weight:bold">+42.8%</td>
+                <td style="color:#2ecc71;font-weight:bold">+104.0%</td>
+                <td>4.33</td>
+                <td>9.2%</td>
+                <td>1.79</td>
+                <td>£+17,126</td>
+                <td style="color:#2ecc71">✓</td>
+            </tr>
+            <tr>
+                <td>ORB (v2 trail+bias)</td>
+                <td>82</td>
+                <td>56.1%</td>
+                <td style="color:#2ecc71;font-weight:bold">+38.9%</td>
+                <td style="color:#2ecc71;font-weight:bold">+65.6%</td>
+                <td>3.68</td>
+                <td>10.5%</td>
+                <td>1.71</td>
+                <td>£+15,540</td>
+                <td style="color:#2ecc71">✓</td>
+            </tr></tbody>
+            </table>
+            <div class="chart-container">
+                <canvas id="chart_IX_D_DOW_DAILY_IP"></canvas>
+            </div>
+            <script>
+            (function() {
+                var ctx = document.getElementById('chart_IX_D_DOW_DAILY_IP').getContext('2d');
+                new Chart(ctx, {
+                    type: 'line',
+                    data: {
+                        labels: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26],
+                        datasets: [{
+                            label: 'Equity — MACD_MOM (v2 trail+bias)',
+                            data: [40000.0, 39955.06442500773, 41352.65442500771, 41956.173066455485, 43365.01306645548, 42800.46306645547, 44251.46306645547, 44399.7088869006, 43783.18388690059, 45273.62388690059, 44693.003886900595, 44085.04388690059, 45519.0688869006, 44901.66888690059, 46418.34388690059, 48029.63888690059, 47448.188886900585, 47346.39726450299, 47051.02890512799, 47123.94607298086, 47425.65208956871, 47471.939911280904, 48818.26491128091, 48195.99491128091, 49708.24491128091, 51189.294911280915, 50487.78491128093],
+                            borderColor: '#3498db',
+                            borderWidth: 2,
+                            fill: false,
+                            pointRadius: 0,
+                            tension: 0.1
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        plugins: { legend: { position: 'top' } },
+                        scales: {
+                            y: { ticks: { callback: v => '£' + v.toLocaleString() } }
+                        }
+                    }
+                });
+            })();
+            </script>
+        </div>
+        <div class="market-section">
+            <h2>Gold</h2>
+            <table class="results-table">
+                <thead>
+                    <tr><th>Strategy</th><th>Trades</th><th>Win Rate</th>
+                    <th>OOS Return</th><th>Ann Return</th><th>Sharpe</th>
+                    <th>Max DD</th><th>Profit Factor</th><th>P&L</th><th></th></tr>
+                </thead>
+                <tbody>
+            <tr>
+                <td>ORB (v1 fixed TP)</td>
+                <td>87</td>
+                <td>39.1%</td>
+                <td style="color:#2ecc71;font-weight:bold">+36.4%</td>
+                <td style="color:#2ecc71;font-weight:bold">+56.8%</td>
+                <td>2.71</td>
+                <td>14.3%</td>
+                <td>1.45</td>
+                <td>£+14,556</td>
+                <td style="color:#2ecc71">✓</td>
+            </tr>
+            <tr>
+                <td>ORB (v2 trail+bias)</td>
+                <td>112</td>
+                <td>57.1%</td>
+                <td style="color:#2ecc71;font-weight:bold">+45.5%</td>
+                <td style="color:#2ecc71;font-weight:bold">+52.5%</td>
+                <td>3.32</td>
+                <td>10.0%</td>
+                <td>1.67</td>
+                <td>£+18,201</td>
+                <td style="color:#2ecc71">✓</td>
+            </tr>
+            <tr>
+                <td>NY_MOM v2 (Gold 13UTC)</td>
+                <td>47</td>
+                <td>40.4%</td>
+                <td style="color:#2ecc71;font-weight:bold">+14.3%</td>
+                <td style="color:#2ecc71;font-weight:bold">+43.0%</td>
+                <td>2.13</td>
+                <td>8.3%</td>
+                <td>1.38</td>
+                <td>£+5,710</td>
+                <td style="color:#2ecc71">✓</td>
+            </tr></tbody>
+            </table>
+            <div class="chart-container">
+                <canvas id="chart_CS_D_USCGC_TODAY_IP"></canvas>
+            </div>
+            <script>
+            (function() {
+                var ctx = document.getElementById('chart_CS_D_USCGC_TODAY_IP').getContext('2d');
+                new Chart(ctx, {
+                    type: 'line',
+                    data: {
+                        labels: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112],
+                        datasets: [{
+                            label: 'Equity — ORB (v2 trail+bias)',
+                            data: [40000.0, 39392.524999999994, 39199.46580089139, 39433.84077072199, 40134.36759726989, 40419.135628403325, 41839.27062840333, 41210.77062840333, 41391.395266904656, 42845.105266904655, 43053.074996231524, 42341.370406387774, 41681.570406387764, 42067.110150103115, 43530.56015010311, 42874.66015010311, 42219.26015010312, 42700.34968236976, 43110.68400934047, 42453.50900934047, 41810.25900934047, 42340.881547773184, 41690.656547773186, 41060.23154777319, 41744.15227228962, 43148.45227228961, 43458.00996568591, 42832.65996568591, 43501.95643104009, 43430.70031996211, 43327.98579900081, 42698.98579900081, 42981.463645551106, 44424.60364555111, 43780.20364555111, 45241.25864555111, 44578.158645551106, 43927.033645551106, 44494.832153097814, 44351.64824505303, 45325.958396984875, 45923.97724707734, 46715.016404767885, 46490.41606297101, 45874.24106297101, 46574.69682435078, 45954.771824350784, 46622.82701945452, 47375.911123023325, 46753.286123023325, 46158.01112302332, 46606.15869189467, 46988.98054622006, 47315.808238856844, 46691.03323885685, 48087.958238856845, 47465.058238856844, 46850.308238856844, 46233.73323885684, 45634.43323885684, 45034.85823885683, 44442.30823885683, 43863.33323885682, 43296.13323885682, 44207.6189126911, 44666.35737481496, 45138.37487607882, 45182.575681742885, 45298.390921141676, 45643.26375080401, 45023.188750804016, 46409.63875080402, 46825.68383720797, 48276.05883720797, 48720.36072288898, 48057.76072288898, 47404.33572288899, 47571.28420921711, 48363.88137718586, 49876.98637718586, 50438.228147766305, 49753.353147766305, 51320.88314776631, 51943.366497306975, 51229.66649730698, 52219.15849698691, 53874.20349698691, 53129.32849698691, 53364.22962003379, 54380.418863012754, 53629.543863012754, 53706.6205450495, 54237.57000794013, 53637.97000794013, 54331.47275493328, 53729.547754933286, 54093.57068349377, 54369.26302474795, 54623.40486103594, 55364.09406086419, 56762.76406086419, 56110.28906086419, 55473.03906086419, 55751.30095653713, 56687.83337288507, 56527.92059253285, 56763.15018991171, 56655.35917428671, 57675.102165112046, 57035.17716511205, 56387.60216511204, 57854.01716511205, 58200.65930100752],
+                            borderColor: '#3498db',
+                            borderWidth: 2,
+                            fill: false,
+                            pointRadius: 0,
+                            tension: 0.1
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        plugins: { legend: { position: 'top' } },
+                        scales: {
+                            y: { ticks: { callback: v => '£' + v.toLocaleString() } }
+                        }
+                    }
+                });
+            })();
+            </script>
+        </div>
+
+<footer>
+  IG Futures Multi-Strategy Bot | Walk-Forward OOS Results Only | Past performance ≠ future results
+</footer>
+</body>
+</html>
